@@ -1,210 +1,89 @@
-﻿# 🌊 Blue Carbon Ledger — Blockchain-Powered Climate Action
+# Blue Carbon Ledger — UI Prototype
 
-React TypeScript | Ethereum | IPFS | AI | Vite | Tailwind CSS
+**A front-end prototype for exploring blue-carbon project and credit workflows.**
 
-A next-generation blockchain platform for tracking, trading, and verifying blue carbon credits across coastal ecosystems — enabling transparency, trust, and sustainability in climate initiatives.
+[![CI](https://github.com/sanchit-borikar/BLOCK-CHAIN-BASED-BLUE-CARBON-LEDGER/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/sanchit-borikar/BLOCK-CHAIN-BASED-BLUE-CARBON-LEDGER/actions/workflows/ci.yml)
+[![License](https://img.shields.io/github/license/sanchit-borikar/BLOCK-CHAIN-BASED-BLUE-CARBON-LEDGER)](LICENSE)
+[![Top language](https://img.shields.io/github/languages/top/sanchit-borikar/BLOCK-CHAIN-BASED-BLUE-CARBON-LEDGER)](https://github.com/sanchit-borikar/BLOCK-CHAIN-BASED-BLUE-CARBON-LEDGER)
+[![Last commit](https://img.shields.io/github/last-commit/sanchit-borikar/BLOCK-CHAIN-BASED-BLUE-CARBON-LEDGER)](https://github.com/sanchit-borikar/BLOCK-CHAIN-BASED-BLUE-CARBON-LEDGER/commits/main)
 
-📘 Table of Contents
+This repository contains a Vite, React, and TypeScript web app with account screens, project submission, role-specific dashboards, a marketplace, and transaction-history views. It is a product prototype; the current source does not include a Solidity contract or a verified on-chain carbon-credit flow.
 
-- Overview
-- Target Users
-- Key Features
-- Technology Stack
-- System Architecture
-- Installation Guide
-- Usage Instructions
-- Environmental Impact
-- Security
-- Roadmap
-- Contributing
-- License
-- Acknowledgments
-- Support
+## What is implemented
 
----
+- React Router screens for sign-in, sign-up, project submission, NGO and MNC dashboards, marketplace, profile, and transaction history.
+- Firebase client initialization and a Supabase client used by the app.
+- Gemini-powered assistant calls from browser code. A browser-exposed API key is not safe for a public deployment; move these calls behind a server endpoint before enabling a real key.
 
-## 🎯 Overview
+The repository does **not** establish real-time satellite or IoT monitoring, carbon verification, deployed smart contracts, or measured environmental impact. The README keeps those as future work rather than current features.
 
-Blue Carbon Ledger leverages blockchain, AI, and environmental data to revolutionize how we measure, verify, and trade carbon captured by vital coastal ecosystems — including mangroves, seagrasses, and salt marshes.
-By combining decentralized transparency with scientific verification, we’re building a more accountable path toward a sustainable future.
+## Architecture
 
-## 👥 Target Users
+```mermaid
+flowchart LR
+  User[User] --> Browser[React + Vite browser app]
+  Browser --> Router[React Router screens]
+  Router --> Flows[Submission, dashboards, marketplace]
+  Browser --> Firebase[Firebase client configuration]
+  Browser --> Supabase[Supabase client]
+  Browser -. current prototype .-> Gemini[Gemini calls from browser code]
+  Note[No contract source or server-side key proxy in this repository] --- Browser
+```
 
-🌱 NGOs: Manage and monitor conservation projects
+## Run locally
 
-🏢 Corporations: Purchase verified, traceable carbon credits
+Requirements: Node.js and npm.
 
-🔬 Scientists: Validate ecological and carbon data
-
-🌍 Government Agencies: Oversee compliance and reporting
-
-👨‍👩‍👧‍👦 Local Communities: Benefit from ecosystem preservation initiatives
-
-## ✨ Key Features
-
-### 🔗 Blockchain-Powered Transparency
-
-- Ethereum-based smart contracts for secure, immutable records
-- Verified project provenance and transaction history
-- Carbon credit issuance and transfer via decentralized ledger
-
-### 📡 Real-Time Ecosystem Monitoring
-
-- Integration with satellite and IoT data
-- Live analytics dashboard for carbon stock tracking
-- AI-driven environmental impact assessments
-
-### 🧠 AI-Powered Verification
-
-- Google Gemini AI for intelligent project evaluation
-- Automated compliance and anomaly detection
-- Predictive modeling for long-term carbon storage estimation
-
-### 📊 Interactive Dashboards
-
-- Role-based dashboards for NGOs, corporations, and scientists
-- Intuitive data visualization using Three.js
-- Dynamic insights on impact, performance, and financial metrics
-
-### ⚙️ Smart Contract Integration
-
-- Automated project validation and credit transactions
-- Transparent, auditable operations
-- Zero human intervention once verified
-
-## 🧰 Technology Stack
-
-- Frontend: React 18, TypeScript, Tailwind CSS, shadcn/ui
-- Blockchain: Ethereum, Smart Contracts (Solidity)
-- AI Integration: Google Gemini AI
-- Storage: IPFS / Pinata for decentralized data
-- Auth & Backend: Supabase
-- 3D Visualization: Three.js
-- Build Tool: Vite
-
-## 🏗️ System Architecture
-
-Frontend: Interactive dashboards and real-time visualization
-
-Backend: Supabase + AI verification layer
-
-Blockchain Layer: Smart contract logic for carbon credit issuance
-
-Storage Layer: IPFS for decentralized project and verification data
-
-Analytics Engine: AI models for environmental data interpretation
-
-## 🚀 Installation Guide
-1. Clone the Repository
-```bash
+```sh
 git clone https://github.com/sanchit-borikar/BLOCK-CHAIN-BASED-BLUE-CARBON-LEDGER.git
 cd BLOCK-CHAIN-BASED-BLUE-CARBON-LEDGER
-```
-
-> Note: If the Mermaid diagram does not render on your platform, a plain-text fallback is provided below.
-
-### System Architecture (fallback view)
-
-```
-User Device
-  └─> Blue Carbon Ledger Web App
-        ├─ Frontend
-        │    ├─ React + TypeScript UI
-        │    └─ Three.js Visualizations
-        ├─ Authentication
-        │    ├─ Supabase Auth
-        │    └─ MetaMask / Web3 Wallet
-        ├─ Monitoring & AI
-        │    ├─ Satellite / IoT Data
-        │    └─ AI Verification (Google Gemini) -> Real-time Analytics
-        ├─ Storage Layer
-        │    ├─ IPFS / Pinata
-        │    └─ Off-chain DB (Supabase)
-        ├─ Blockchain Layer
-        │    └─ Ethereum Smart Contracts (Carbon Credit Ledger)
-        └─ Verification & Oracles
-             ├─ Verifier Service
-             └─ Oracles / Orchestration
-```
-
-
-2. Setup Environment Variables
-```bash
+npm ci
 cp .env.example .env
-```
-
-Edit `.env` with your API keys, wallet, and service credentials.
-
-3. Install Dependencies
-```bash
-npm install
-# or
-bun install
-```
-
-4. Start the Development Server
-```bash
 npm run dev
-# or
-bun dev
 ```
 
-## 🧭 Usage Instructions
+Configure the Firebase and Supabase **public client** values in `.env`. The Supabase client requires `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY`. Vite variables are included in browser assets; never put a service-role key, database password, Pinata secret, or other private credential in a `VITE_*` variable.
 
-- Connect Wallet: Use MetaMask or Web3 wallet
-- Register Projects: NGOs can create and manage blue carbon initiatives
-- Monitor Data: Real-time insights through interactive dashboards
-- Buy Credits: Corporations can purchase verified carbon credits
-- Track Impact: View reports on carbon sequestration and ecosystem benefits
+Some pages call Gemini directly from the browser. Do not add a real Gemini key to a public build. Those calls need a server-side proxy before a public deployment.
 
-## 🌍 Environmental Impact
+## Checks
 
-Blue Carbon Ledger contributes to:
+```sh
+npm run lint
+npm run build
+```
 
-- Carbon sequestration tracking and reporting
-- Coastal ecosystem conservation
-- Climate change mitigation
-- Biodiversity protection
-- Sustainable local development
+There is no test script or application test suite in the current repository. The initial Actions workflow runs the existing lint and production-build checks without claiming test coverage.
 
-## 🛡️ Security
+## Screenshots
 
-- Smart contract–based transaction integrity
-- Environment variables for sensitive data
-- Supabase authentication & multi-factor security
-- IPFS for decentralized, tamper-proof storage
-- Regular audits and data encryption protocols
+<!-- Replace these paths with real captures before publishing. -->
 
-## 🧱 Roadmap
+![Project submission flow](docs/screenshots/blue-carbon-submission.png)
+<!-- Capture: start at the project submission route and show the form before submission; use fictional project details only. -->
 
-- ✅ MVP Launch
-- 🔄 Carbon Credit Trading Module
-- 🔬 AI-Powered Verification System
-- 📱 Mobile Application
-- 🌐 Cross-Chain Support
-- 🌏 Global Expansion and Policy Integration
+![Marketplace prototype](docs/screenshots/blue-carbon-marketplace.png)
+<!-- Capture: show the marketplace page with sample content; make clear in the caption that values are prototype data, not verified credits. -->
 
-## 🤝 Contributing
+## Engineering notes
 
-We welcome contributions from developers, environmental scientists, and blockchain enthusiasts!
-Please review our CONTRIBUTING.md for details on how to get started.
+The code brings several independently configured client services into one browser app. Keeping publishable client configuration separate from server secrets is a key deployment requirement.
 
-## 📄 License
+**Personalize before publishing:** add a specific implementation challenge you faced and the lesson you took from it.
 
-This project is licensed under the MIT License – see the LICENSE file for details.
+## Roadmap
 
-## 🙏 Acknowledgments
+- Move Gemini requests behind an authenticated server endpoint.
+- Document which screens persist data and which remain presentation-only.
+- Add tests for real form validation and data transformations.
+- Add and document the carbon-credit contract only if it is implemented and deployed for a clearly named test network.
+- Replace prototype claims and sample data with verified, source-attributed data.
 
-- Ethereum Foundation — for blockchain infrastructure
-- Supabase — for authentication and backend services
-- Google Gemini — for AI insights
-- IPFS/Pinata — for decentralized storage
-- Environmental Research Partners — for validation support
+## License
 
-## 📞 Support
+MIT. See [LICENSE](LICENSE).
 
-For questions, feature requests, or collaboration inquiries:
+## Links
 
-📧 Project Maintainer: Sanchit Borikar
-
-“Building a sustainable future — one verified carbon credit at a time.”
+- [Source code](https://github.com/sanchit-borikar/BLOCK-CHAIN-BASED-BLUE-CARBON-LEDGER)
+- [Issues](https://github.com/sanchit-borikar/BLOCK-CHAIN-BASED-BLUE-CARBON-LEDGER/issues)
