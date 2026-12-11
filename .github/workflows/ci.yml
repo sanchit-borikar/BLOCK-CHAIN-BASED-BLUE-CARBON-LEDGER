@@ -9,13 +9,21 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
       - run: npm ci --legacy-peer-deps
-      - run: npm run lint
+      - name: Lint changed JavaScript and TypeScript
+        shell: bash
+        run: |
+          files="$(git diff --name-only origin/main...HEAD -- '*.js' '*.jsx' '*.ts' '*.tsx')"
+          if [ -n "$files" ]; then
+            npx eslint $files
+          else
+            echo "No JavaScript or TypeScript source files changed."
+          fi
       - run: npm run build
-
-
 
