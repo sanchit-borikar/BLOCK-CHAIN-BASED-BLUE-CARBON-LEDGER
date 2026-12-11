@@ -74,6 +74,7 @@ The code brings several independently configured client services into one browse
 ## Roadmap
 
 - Move Gemini requests behind an authenticated server endpoint.
+- Migrate the legacy `@google/generative-ai` client to Google's current JavaScript SDK.
 - Document which screens persist data and which remain presentation-only.
 - Add tests for real form validation and data transformations.
 - Add and document the carbon-credit contract only if it is implemented and deployed for a clearly named test network.
