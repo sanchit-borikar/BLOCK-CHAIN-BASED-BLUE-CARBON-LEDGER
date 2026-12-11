@@ -53,7 +53,7 @@ npm run lint
 npm run build
 ```
 
-There is no test script or application test suite in the current repository. The initial Actions workflow runs the existing lint and production-build checks without claiming test coverage.
+There is no test script or application test suite in the current repository. A full `npm run lint` currently reports existing issues in untouched files; CI lints changed JavaScript/TypeScript files and runs the production build. The install command uses `--legacy-peer-deps` for the current React 18 / React Leaflet 5 peer mismatch; aligning those versions is a follow-up improvement.
 
 ## Screenshots
 
@@ -87,5 +87,6 @@ MIT. See [LICENSE](LICENSE).
 
 - [Source code](https://github.com/sanchit-borikar/BLOCK-CHAIN-BASED-BLUE-CARBON-LEDGER)
 - [Issues](https://github.com/sanchit-borikar/BLOCK-CHAIN-BASED-BLUE-CARBON-LEDGER/issues)
+
 
 
