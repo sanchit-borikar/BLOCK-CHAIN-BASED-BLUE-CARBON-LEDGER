@@ -37,7 +37,7 @@ Requirements: Node.js and npm.
 ```sh
 git clone https://github.com/sanchit-borikar/BLOCK-CHAIN-BASED-BLUE-CARBON-LEDGER.git
 cd BLOCK-CHAIN-BASED-BLUE-CARBON-LEDGER
-npm ci
+npm ci --legacy-peer-deps
 cp .env.example .env
 npm run dev
 ```
@@ -87,3 +87,5 @@ MIT. See [LICENSE](LICENSE).
 
 - [Source code](https://github.com/sanchit-borikar/BLOCK-CHAIN-BASED-BLUE-CARBON-LEDGER)
 - [Issues](https://github.com/sanchit-borikar/BLOCK-CHAIN-BASED-BLUE-CARBON-LEDGER/issues)
+
+
